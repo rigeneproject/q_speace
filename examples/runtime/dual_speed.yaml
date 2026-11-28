@@ -1,0 +1,17 @@
+# Runs the existing two-tier loop (q_speace.bridge.dual_speed) as a runtime policy.
+# The loop is unmodified; its model calls go through the runtime gateway (one semaphore,
+# one token budget). No capability claim is attached to this configuration.
+schema_version: 1
+run: {name: dual-speed, seed: 2026}
+budget: {max_tokens: 8000, max_wall_s: 120}
+model: {backend: stub, max_tokens_per_call: 32}
+environment:
+  type: echo
+  params:
+    prompts:
+      - Routine status check
+      - Coolant fault detected on pump A, what should be isolated?
+      - Routine status check
+policy:
+  type: dual_speed
+  params: {n_tokens: 32}
