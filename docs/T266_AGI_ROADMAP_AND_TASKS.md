@@ -119,7 +119,7 @@ built to detect early.
 
 | Date | Task | State |
 |---|---|---|
-| 2026-11-28 | T266-01 | local: branch `t261-t266-stage-prototypes`, tag `v0.1-monolith`, CI matrix; **publication pending** (GitHub account not linked to the agent session) |
+| 2026-11-28 | T266-01 | published: `main` at T260, tag `v0.1-monolith`, PR #1 from `t261-t266-stage-prototypes`; CI was red on the last 10 `main` runs (missing `fastapi` in `[dev]`) and on the new Windows job (mypy, POSIX-only calls) — both fixed in the PR, **green run still to be confirmed** |
 | 2026-11-28 | T266-02 | done locally (notes moved to `docs/notes/`, local transcripts ignored) |
 | 2026-11-28 | T266-03 | done (`docs/FROZEN_MODULES.md`) |
 | 2026-11-28 | T266-04 | done: local demo exceeded the default token bucket (`burst=10`) since the 12-tool walkthrough; timing-dependent 429 |

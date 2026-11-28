@@ -76,29 +76,32 @@ def read_process_rss_mb() -> float:
         if ok:
             return float(pmc.WorkingSetSize) / (1024.0 * 1024.0)
 
-    # T266-06: on Linux report the *current* resident set (ru_maxrss below is the peak).
-    try:
-        import os
+    if sys.platform != "win32":
+        # T266-06: on Linux report the *current* resident set (ru_maxrss below is the peak).
+        try:
+            import os
 
-        with open("/proc/self/statm", encoding="ascii") as fh:
-            resident_pages = int(fh.read().split()[1])
-        return float(resident_pages * os.sysconf("SC_PAGE_SIZE")) / (1024.0 * 1024.0)
-    except (OSError, ValueError, IndexError, AttributeError):
-        pass
+            with open("/proc/self/statm", encoding="ascii") as fh:
+                resident_pages = int(fh.read().split()[1])
+            return float(resident_pages * os.sysconf("SC_PAGE_SIZE")) / (1024.0 * 1024.0)
+        except (OSError, ValueError, IndexError, AttributeError):
+            pass
 
-    try:
-        import resource
+        try:
+            import resource
 
-        usage = resource.getrusage(resource.RUSAGE_SELF)
-        raw_rss = float(usage.ru_maxrss)
-        if sys.platform == "darwin":
-            return raw_rss / (1024.0 * 1024.0)
-        return raw_rss / 1024.0
-    except (ImportError, AttributeError):
-        if tracemalloc.is_tracing():
-            current, _peak = tracemalloc.get_traced_memory()
-            return float(current) / (1024.0 * 1024.0)
-        return 0.0
+            usage = resource.getrusage(resource.RUSAGE_SELF)
+            raw_rss = float(usage.ru_maxrss)
+            if sys.platform == "darwin":
+                return raw_rss / (1024.0 * 1024.0)
+            return raw_rss / 1024.0
+        except (ImportError, AttributeError):
+            pass
+
+    if tracemalloc.is_tracing():
+        current, _peak = tracemalloc.get_traced_memory()
+        return float(current) / (1024.0 * 1024.0)
+    return 0.0
 
 
 @dataclass(frozen=True)

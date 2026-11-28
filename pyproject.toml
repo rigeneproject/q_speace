@@ -37,6 +37,7 @@ dev = [
     "black>=24.0",
     "ruff>=0.4",
     "mypy>=1.10",
+    "fastapi>=0.110",  # test-only: spiking_brain_server import and TestClient tests
 ]
 
 [project.scripts]
