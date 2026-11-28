@@ -1,0 +1,16 @@
+# Long-running service: waits for JSON lines in the inbox, answers in the outbox.
+#   speace run examples/runtime/service.yaml          (Ctrl+C or the stop file ends it)
+#   echo '{"id": 1, "text": "hello"}' >> .q_speace/inbox.jsonl
+# The adaptive scheduler polls fast while messages arrive and backs off when idle.
+schema_version: 1
+run: {name: service, stop_file: .q_speace/service.stop}
+budget: {max_rss_mb: 250}
+scheduler: {mode: adaptive, period_s: 0.5, min_period_s: 0.05, max_period_s: 5.0, backoff: 2.0}
+model: {backend: stub}
+environment:
+  type: jsonl_queue
+  params: {inbox: .q_speace/inbox.jsonl, outbox: .q_speace/outbox.jsonl}
+policy:
+  type: llm
+layers:
+  - type: episodic_memory

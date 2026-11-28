@@ -1,0 +1,19 @@
+# Model-driven run with explicit budgets and two layers. The stub backend is offline and
+# deterministic; set model.backend to http (and Q_SPEACE_BRAIN_ENDPOINT) for a real server.
+# Set a layer's `enabled: false` to run the same pipeline with its null version (ablation).
+schema_version: 1
+run: {name: llm-stub, seed: 7, max_ticks: 40}
+budget: {max_tokens: 4000, max_wall_s: 120, max_rss_mb: 250}
+scheduler: {mode: asap}
+model: {backend: stub, max_concurrency: 1, max_tokens_per_call: 16}
+environment:
+  type: number_line
+  params: {target: 3}
+policy:
+  type: llm
+  params: {n_tokens: 16}
+layers:
+  - type: admissible_action_guard
+    params: {max_retries: 1, fallback: first}
+  - type: episodic_memory
+    params: {k: 4, scope: name}

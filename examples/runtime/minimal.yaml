@@ -1,0 +1,10 @@
+# Smallest run: no model, a scripted policy on the built-in task.
+#   speace run examples/runtime/minimal.yaml
+schema_version: 1
+run: {name: minimal, max_ticks: 20}
+environment:
+  type: number_line
+  params: {target: 3}
+policy:
+  type: scripted
+  params: {actions: [right]}

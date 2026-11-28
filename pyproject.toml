@@ -37,10 +37,13 @@ dev = [
     "black>=24.0",
     "ruff>=0.4",
     "mypy>=1.10",
+    "fastapi>=0.110",  # test-only: spiking_brain_server import and TestClient tests
+    "types-PyYAML>=6.0",  # stubs for the runtime configuration loader (T268-04)
 ]
 
 [project.scripts]
 qspace = "q_speace.cli:app"
+speace = "q_speace.runtime.cli:app"
 
 [tool.hatch.build.targets.wheel]
 packages = ["q_speace"]
